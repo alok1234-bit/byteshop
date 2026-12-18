@@ -1,0 +1,422 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   emailSubscription: opt text;
+   "principal": principal;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type SocialLinks = 
+ record {
+   facebook: opt text;
+   instagram: opt text;
+   twitter: opt text;
+ };
+type SiteSettingsInput = 
+ record {
+   businessAddress: opt text;
+   contactEmail: opt text;
+   contactPhone: opt text;
+   siteDescription: opt text;
+   siteName: opt text;
+   socialLinks: opt SocialLinks;
+ };
+type SiteSettings = 
+ record {
+   businessAddress: text;
+   contactEmail: text;
+   contactPhone: text;
+   siteDescription: text;
+   siteName: text;
+   socialLinks: SocialLinks;
+ };
+type ShippingAddress = 
+ record {
+   city: text;
+   country: text;
+   email: text;
+   name: text;
+   phone: text;
+   state: text;
+   street: text;
+   zip: text;
+ };
+type Review = 
+ record {
+   comment: text;
+   createdAt: int;
+   productId: nat;
+   rating: nat;
+   userId: principal;
+ };
+type RazorpayOrderResult = 
+ record {
+   amount: nat;
+   currency: text;
+   razorpayOrderId: text;
+ };
+type PublicPaymentConfig = 
+ record {
+   enableBankTransfer: bool;
+   enableCard: bool;
+   enableUpi: bool;
+   isLive: bool;
+ };
+type ProductInput = 
+ record {
+   brand: opt text;
+   category: text;
+   condition: text;
+   description: text;
+   imageUrls: vec text;
+   isFeatured: bool;
+   mediaUrls: vec text;
+   name: text;
+   price: nat;
+   published: bool;
+   stock: nat;
+ };
+type Product = 
+ record {
+   brand: opt text;
+   category: text;
+   condition: text;
+   description: text;
+   id: nat;
+   imageUrls: vec text;
+   isFeatured: bool;
+   mediaUrls: vec text;
+   name: text;
+   price: nat;
+   published: bool;
+   rating: float64;
+   stock: nat;
+ };
+type PaymentConfig = 
+ record {
+   enableBankTransfer: bool;
+   enableCard: bool;
+   enableUpi: bool;
+   isLive: bool;
+   razorpayKeyId: text;
+   razorpayKeySecret: text;
+   webhookSecret: text;
+ };
+type OrderStatus = 
+ variant {
+   cancelled;
+   delivered;
+   pending;
+   processing;
+   shipped;
+ };
+type OrderItem = 
+ record {
+   imageUrl: text;
+   price: nat;
+   productId: nat;
+   productName: text;
+   quantity: nat;
+ };
+type Order = 
+ record {
+   couponCode: opt text;
+   createdAt: int;
+   discount: nat;
+   id: nat;
+   items: vec OrderItem;
+   razorpayOrderId: opt text;
+   razorpayPaymentId: opt text;
+   shippingAddress: ShippingAddress;
+   shippingMethod: text;
+   status: OrderStatus;
+   stripePaymentIntentId: opt text;
+   subtotal: nat;
+   total: nat;
+   trackingNumber: opt text;
+   userId: principal;
+ };
+type InvoiceItem = 
+ record {
+   lineTotal: nat;
+   productId: nat;
+   productName: text;
+   quantity: nat;
+   unitPrice: nat;
+ };
+type Invoice = 
+ record {
+   customerEmail: text;
+   customerName: text;
+   customerPhone: text;
+   invoiceId: text;
+   invoiceNumber: text;
+   issuedAt: int;
+   items: vec InvoiceItem;
+   orderId: text;
+   paymentMethod: text;
+   paymentRef: text;
+   shippingAddress: ShippingAddress;
+   shippingCost: nat;
+   shopAddress: text;
+   shopContact: text;
+   shopName: text;
+   subtotal: nat;
+   taxAmount: nat;
+   totalAmount: nat;
+ };
+type DiscountType = 
+ variant {
+   fixed;
+   percentage;
+ };
+type CreateOrderInput = 
+ record {
+   couponCode: opt text;
+   items: vec record {
+                productId: nat;
+                quantity: nat;
+              };
+   razorpayOrderId: opt text;
+   razorpayPaymentId: opt text;
+   shippingAddress: ShippingAddress;
+   shippingMethod: text;
+   stripePaymentIntentId: opt text;
+ };
+type CouponValidation = 
+ record {
+   discount: nat;
+   message: text;
+   valid: bool;
+ };
+type CouponInput = 
+ record {
+   code: text;
+   discountType: DiscountType;
+   discountValue: nat;
+   expiresAt: int;
+   minPurchase: nat;
+   usageLimit: nat;
+ };
+type Coupon = 
+ record {
+   active: bool;
+   code: text;
+   discountType: DiscountType;
+   discountValue: nat;
+   expiresAt: int;
+   id: nat;
+   minPurchase: nat;
+   usageLimit: nat;
+   usedCount: nat;
+ };
+type Category__1 = 
+ record {
+   id: text;
+   name: text;
+ };
+type CategoryInput = 
+ record {
+   description: text;
+   imageUrl: opt text;
+   name: text;
+   parentId: opt CategoryId;
+ };
+type CategoryId = nat;
+type Category = 
+ record {
+   createdAt: int;
+   description: text;
+   id: CategoryId;
+   imageUrl: opt text;
+   name: text;
+   parentId: opt CategoryId;
+ };
+type CartItemResolved = 
+ record {
+   brand: opt text;
+   category: text;
+   condition: opt text;
+   imageUrl: text;
+   price: nat;
+   productId: nat;
+   productName: text;
+   quantity: nat;
+   stock: nat;
+   subtotal: nat;
+ };
+type AuditEntry = 
+ record {
+   action: text;
+   adminPrincipal: text;
+   details: text;
+   timestamp: int;
+ };
+type AddressInput = 
+ record {
+   city: text;
+   country: text;
+   isDefault: bool;
+   name: text;
+   state: text;
+   street: text;
+   zip: text;
+ };
+type Address = 
+ record {
+   city: text;
+   country: text;
+   id: nat;
+   isDefault: bool;
+   name: text;
+   state: text;
+   street: text;
+   zip: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addReview: (productId: nat, rating: nat, comment: text) -> ();
+  addToCart: (productId: nat, quantity: nat) -> ();
+  addToWishlist: (productId: nat) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  checkEmailRegistered: (email: text) -> (bool) query;
+  clearCart: () -> ();
+  createCategory: (input: CategoryInput) ->
+   (variant {
+      err: text;
+      ok: Category;
+    });
+  createCoupon: (input: CouponInput) -> (Coupon);
+  createOrder: (input: CreateOrderInput) -> (Order);
+  createProduct: (input: ProductInput) -> (Product);
+  createRazorpayOrder: (amount: nat, currency: text, orderId: text) ->
+   (variant {
+      err: text;
+      ok: RazorpayOrderResult;
+    });
+  deleteAddress: (id: nat) -> (bool);
+  deleteCategory: (id: nat) -> (variant {
+                                  err: text;
+                                  ok;
+                                });
+  deleteCoupon: (code: text) -> (bool);
+  deleteProduct: (id: nat) -> (bool);
+  getAddresses: () -> (vec Address) query;
+  getAdminSessionToken: () -> (variant {
+                                 err: text;
+                                 ok: text;
+                               });
+  getAllInvoices: () -> (vec Invoice) query;
+  getAllOrders: () -> (vec Order) query;
+  getAllProductsAdmin: () -> (vec Product) query;
+  getAuditLogs: () -> (vec AuditEntry) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCart: () -> (vec CartItemResolved) query;
+  getCategories: () -> (vec Category__1) query;
+  getCoupons: () -> (vec Coupon) query;
+  getInvoice: (invoiceId: text) -> (opt Invoice) query;
+  getInvoiceByOrderId: (orderId: text) -> (opt Invoice) query;
+  getOrderById: (id: nat) -> (opt Order) query;
+  getOrders: () -> (vec Order) query;
+  getPaymentConfig: () -> (opt PaymentConfig) query;
+  getProduct: (id: nat) -> (opt Product) query;
+  getProductReviews: (productId: nat) -> (vec Review) query;
+  getPublicPaymentConfig: () -> (PublicPaymentConfig) query;
+  getSiteSettings: () -> (SiteSettings) query;
+  getUserProfile: () -> (opt UserProfile) query;
+  getWishlist: () -> (vec Product) query;
+  isAdmin: () -> (bool) query;
+  isCallerAdmin: () -> (bool) query;
+  listCategories: () -> (vec Category) query;
+  listProducts: (category: opt text, search: opt text) -> (vec Product) query;
+  listSubcategories: (parentId: nat) -> (vec Category) query;
+  loginEmail: (email: text, password: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  removeFromCart: (productId: nat) -> ();
+  removeFromWishlist: (productId: nat) -> ();
+  saveAddress: (input: AddressInput) -> (Address);
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  setAdminCredentials: (username: text, password: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  setAdminPin: (pin: text) -> (variant {
+                                 err: text;
+                                 ok;
+                               });
+  setPaymentConfig: (config: PaymentConfig) -> (variant {
+                                                  err: text;
+                                                  ok;
+                                                });
+  signupInitiate: (email: text, password: text) ->
+   (variant {
+      err: text;
+      ok: record {otp: text;};
+    });
+  signupVerify: (email: text, otp: text) -> (variant {
+                                               err: text;
+                                               ok: text;
+                                             });
+  transformPaymentResponse: (input: TransformationInput) ->
+   (TransformationOutput) query;
+  updateCartItem: (productId: nat, quantity: nat) -> ();
+  updateCategory: (id: nat, input: CategoryInput) ->
+   (variant {
+      err: text;
+      ok: Category;
+    });
+  updateEmailSubscription: (email: opt text) -> ();
+  updateOrderStatus: (id: nat, status: OrderStatus, trackingNumber:
+   opt text) -> (opt Order);
+  updateProduct: (id: nat, input: ProductInput) -> (opt Product);
+  updateSiteSettings: (input: SiteSettingsInput) ->
+   (variant {
+      err: text;
+      ok: SiteSettings;
+    });
+  validateCoupon: (code: text, orderTotal: nat) -> (CouponValidation) query;
+  verifyAdminCredentials: (username: text, password: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  verifyAdminPin: (pin: text) -> (variant {
+                                    err: text;
+                                    ok;
+                                  });
+  verifyRazorpayPayment: (razorpayOrderId: text, razorpayPaymentId: text,
+   razorpaySignature: text) -> (variant {
+                                  err: text;
+                                  ok;
+                                }) query;
+}

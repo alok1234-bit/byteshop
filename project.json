@@ -1,0 +1,24 @@
+{
+  "overview": "ByteShop is a production-ready e-commerce platform with a deep dark theme, featuring Internet Identity and email+password authentication, full product catalog, shopping cart, checkout with Stripe and Razorpay payments, order tracking, wishlists, and a secure admin panel.",
+  "features": [
+    "Email and password signup with OTP verification",
+    "Email and password login with account lockout",
+    "Internet Identity login (preserved)",
+    "Product catalog with search and filters",
+    "Shopping cart and checkout",
+    "Stripe and Razorpay payments",
+    "Order history and tracking",
+    "Wishlist",
+    "Secure admin panel with product, order, and payment management",
+    "Invoice generation"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "e-commerce",
+    "shopping",
+    "dark-theme",
+    "authentication",
+    "payments"
+  ],
+  "last_updated": "2026-05-12T09:09:23.948Z"
+}

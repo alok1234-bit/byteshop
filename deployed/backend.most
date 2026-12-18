@@ -1,0 +1,299 @@
+// Version: 1.0.0
+type Address__274428118 =
+  {
+    city : Text;
+    country : Text;
+    id : Nat;
+    isDefault : Bool;
+    name : Text;
+    state : Text;
+    street : Text;
+    zip : Text
+  };
+type AuditEntry__293391054 =
+  {action : Text; adminPrincipal : Text; details : Text; timestamp : Int};
+type CartItem__315323907 = {productId : Nat; quantity : Nat};
+type CategoryId__161054834 = Nat;
+type Category__1056522408 =
+  {
+    createdAt : Int;
+    description : Text;
+    id : CategoryId__161054834;
+    imageUrl : ?Text;
+    name : Text;
+    parentId : ?CategoryId__161054834
+  };
+type Coupon__243002030 =
+  {
+    active : Bool;
+    code : Text;
+    discountType : DiscountType__846355383;
+    discountValue : Nat;
+    expiresAt : Int;
+    id : Nat;
+    minPurchase : Nat;
+    usageLimit : Nat;
+    usedCount : Nat
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DiscountType__846355383 = {#fixed; #percentage};
+type EmailCredentials__754319421 =
+  {
+    createdAt : Int;
+    emailAddress : Text;
+    failedAttempts : Nat;
+    isVerified : Bool;
+    lockoutUntil : Int;
+    passwordHash : Text;
+    salt : Text
+  };
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvoiceItem__922149459 =
+  {
+    lineTotal : Nat;
+    productId : Nat;
+    productName : Text;
+    quantity : Nat;
+    unitPrice : Nat
+  };
+type Invoice__785106573 =
+  {
+    customerEmail : Text;
+    customerName : Text;
+    customerPhone : Text;
+    invoiceId : Text;
+    invoiceNumber : Text;
+    issuedAt : Int;
+    items : [InvoiceItem__922149459];
+    orderId : Text;
+    paymentMethod : Text;
+    paymentRef : Text;
+    shippingAddress : ShippingAddress__910423011;
+    shippingCost : Nat;
+    shopAddress : Text;
+    shopContact : Text;
+    shopName : Text;
+    subtotal : Nat;
+    taxAmount : Nat;
+    totalAmount : Nat
+  };
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type OrderItem__241319351 =
+  {
+    imageUrl : Text;
+    price : Nat;
+    productId : Nat;
+    productName : Text;
+    quantity : Nat
+  };
+type OrderStatus__272730104 =
+  {#cancelled; #delivered; #pending; #processing; #shipped};
+type Order__141779993 =
+  {
+    couponCode : ?Text;
+    createdAt : Int;
+    discount : Nat;
+    id : Nat;
+    items : [OrderItem__241319351];
+    razorpayOrderId : ?Text;
+    razorpayPaymentId : ?Text;
+    shippingAddress : ShippingAddress__910423011;
+    shippingMethod : Text;
+    status : OrderStatus__272730104;
+    stripePaymentIntentId : ?Text;
+    subtotal : Nat;
+    total : Nat;
+    trackingNumber : ?Text;
+    userId : Principal
+  };
+type OtpRecord__515533055 =
+  {
+    email : Text;
+    expiresAt : Int;
+    generationCount : Nat;
+    lastGeneratedAt : Int;
+    otpHash : Text
+  };
+type PaymentConfig__681042936 =
+  {
+    enableBankTransfer : Bool;
+    enableCard : Bool;
+    enableUpi : Bool;
+    isLive : Bool;
+    razorpayKeyId : Text;
+    razorpayKeySecret : Text;
+    webhookSecret : Text
+  };
+type Product__750902660 =
+  {
+    brand : ?Text;
+    category : Text;
+    condition : Text;
+    description : Text;
+    id : Nat;
+    imageUrls : [Text];
+    isFeatured : Bool;
+    mediaUrls : [Text];
+    name : Text;
+    price : Nat;
+    published : Bool;
+    rating : Float;
+    stock : Nat
+  };
+type Review__555239745 =
+  {
+    comment : Text;
+    createdAt : Int;
+    productId : Nat;
+    rating : Nat;
+    userId : Principal
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type ShippingAddress__910423011 =
+  {
+    city : Text;
+    country : Text;
+    email : Text;
+    name : Text;
+    phone : Text;
+    state : Text;
+    street : Text;
+    zip : Text
+  };
+type SiteSettings__359912925 =
+  {
+    businessAddress : Text;
+    contactEmail : Text;
+    contactPhone : Text;
+    siteDescription : Text;
+    siteName : Text;
+    socialLinks : SocialLinks__597770396
+  };
+type SocialLinks__597770396 =
+  {facebook : ?Text; instagram : ?Text; twitter : ?Text};
+type UserProfile__277265826 =
+  {emailSubscription : ?Text; principal : Principal};
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable ADMIN_USERNAME : Text;
+  stable _adminSalt : Text;
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable addresses :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<Address__274428118>>;
+      var size : Nat__490723111
+    };
+  stable adminCredState :
+    {
+      var failedAttempts : Nat;
+      var lockoutUntil : Int;
+      var passwordHash : Text;
+      var salt : Text;
+      var username : Text
+    };
+  stable adminPinState : {var pinHash : ?Text};
+  stable adminState : {var nextCategoryId : Nat};
+  stable auditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__293391054]];
+      var elementIndex : Nat__490723111
+    };
+  stable carts :
+    {
+      var root : Node__46230540<Principal, [CartItem__315323907]>;
+      var size : Nat__490723111
+    };
+  stable categories :
+    {
+      var root : Node__46230540<Nat, Category__1056522408>;
+      var size : Nat__490723111
+    };
+  stable coupons :
+    {
+      var root : Node__46230540<Text, Coupon__243002030>;
+      var size : Nat__490723111
+    };
+  stable emailCredentials :
+    {
+      var root : Node__46230540<Text, EmailCredentials__754319421>;
+      var size : Nat__490723111
+    };
+  stable invoices :
+    {
+      var root : Node__46230540<Text, Invoice__785106573>;
+      var size : Nat__490723111
+    };
+  stable invoicesByOrder :
+    {var root : Node__46230540<Text, Text>; var size : Nat__490723111};
+  stable orders :
+    {
+      var root : Node__46230540<Nat, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable otpRecords :
+    {
+      var root : Node__46230540<Text, OtpRecord__515533055>;
+      var size : Nat__490723111
+    };
+  stable paymentState : {var config : ?PaymentConfig__681042936};
+  stable products :
+    {
+      var root : Node__46230540<Nat, Product__750902660>;
+      var size : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__277265826>;
+      var size : Nat__490723111
+    };
+  stable reviews :
+    {
+      var root : Node__46230540<Nat, List__415060402<Review__555239745>>;
+      var size : Nat__490723111
+    };
+  stable settingsState : {var settings : ?SiteSettings__359912925};
+  stable state :
+    {
+      var nextAddressId : Nat;
+      var nextCouponId : Nat;
+      var nextOrderId : Nat;
+      var nextProductId : Nat;
+      var seeded : Bool
+    };
+  stable wishlists :
+    {
+      var root : Node__46230540<Principal, Set__532252804<Nat>>;
+      var size : Nat__490723111
+    }
+};
